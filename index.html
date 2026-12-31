@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f6f5ef">
+  <meta name="description" content="按国家、渠道与仓库查看 SKU 销量，模拟库存水位和补货计划，导出本地采购单。">
+  <title>仓序 · 跨境商品销量与库存预警台</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23105245' d='M1 9 16 1 31 9v15l-15 8L1 24Z'/%3E%3Cpath fill='none' stroke='white' stroke-width='2' d='m1 9 15 8 15-8M16 17v15'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./src/styles.css">
+  <script type="module" src="./src/app.js"></script>
+</head>
+<body>
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V3m-5 5 5-5 5 5M4 14v5a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5"/></symbol>
+      <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v13m-5-5 5 5 5-5M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></symbol>
+      <symbol id="i-reset" viewBox="0 0 24 24"><path d="M3 4v6h6M3 10a9 9 0 1 1 1.2 7"/></symbol>
+      <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></symbol>
+      <symbol id="i-file" viewBox="0 0 24 24"><path d="M5 3h10l4 4v14H5zM14 3v5h5M9 12h6m-6 4h4"/></symbol>
+      <symbol id="i-print" viewBox="0 0 24 24"><path d="M6 8V3h12v5M6 17H3V8h18v9h-3M6 14h12v7H6zM17 11h1"/></symbol>
+      <symbol id="i-list" viewBox="0 0 24 24"><path d="M4 6h1m4 0h11M4 12h1m4 0h11M4 18h1m4 0h11"/></symbol>
+      <symbol id="i-timeline" viewBox="0 0 24 24"><path d="M3 3v18M6 6h9m-5 6h11M6 18h6" stroke-width="2.5"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></symbol>
+      <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18"/></symbol>
+      <symbol id="i-more" viewBox="0 0 24 24"><path d="M5 12h.2m6.8 0h.2m6.8 0h.2" stroke-width="3.4"/></symbol>
+      <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.25"/><path d="m16 16 5 5"/></symbol>
+      <symbol id="i-right" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+      <symbol id="i-close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+      <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M3 7h4m6 0h8M3 17h9m6 0h3"/><circle cx="10" cy="7" r="3"/><circle cx="15" cy="17" r="3"/></symbol>
+      <symbol id="i-inbox" viewBox="0 0 24 24"><path d="M2 13 6 4h12l4 9v7H2zM2 13h6l2 3h4l2-3h6"/></symbol>
+      <symbol id="i-box" viewBox="0 0 24 24"><path d="m3 7 9-5 9 5v10l-9 5-9-5zM3 7l9 5 9-5m-9 5v10M7.5 4.5l9 5"/></symbol>
+      <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 16v-5m0-3v-.1"/></symbol>
+      <symbol id="i-sort" viewBox="0 0 24 24"><path d="m4 9 4-4 4 4M8 5v14m4-4 4 4 4-4M16 5v14"/></symbol>
+      <symbol id="i-filter" viewBox="0 0 24 24"><path d="M3 5h18l-7 8v6l-4 2v-8Z"/></symbol>
+      <!-- Parcel illustrations share the same isometric grid and packing tape. -->
+      <g id="parcel" stroke-linejoin="round">
+        <path fill="var(--mid)" d="M0 10 18 1l18 9v20l-18 9-18-9Z"/>
+        <path fill="var(--pale)" d="m0 10 18 9v20L0 30Z"/>
+        <path fill="white" d="m0 10 18-9 18 9-18 9Z"/>
+        <path fill="var(--mid)" d="m7 6.5 18 9v7l4-2v-7l-18-9Z"/>
+        <path d="m4 27 6 3m-6-6 3 1.5"/>
+      </g>
+      <g id="floor" stroke="none">
+        <path fill="var(--pale)" d="m2 61 56-28 56 28-56 28Z"/>
+        <path fill="none" stroke="currentColor" stroke-opacity=".5" stroke-dasharray="3 4" d="m9 50 43-22m23 6 41 21M4 69l34 17m40-2 35-18"/>
+      </g>
+    </defs>
+  </svg>
+  <header class="mast">
+    <div class="wrap bar">
+      <div class="brand">
+        <svg viewBox="0 0 40 40" width="40" height="40" aria-hidden="true">
+          <path fill="#124e42" d="M2 11 20 1l7.8 4.3L10 15.2Zm10.5 5.6L30 6.6l8 4.5-18 10ZM2 14l16.7 9.2v16L2 30Zm19.3 9.2 7-3.9v8l9.7-5.4V30l-16.7 9.3Z"/>
+          <path fill="#e7a138" d="M30.7 18 38 14v5.1l-7.3 4.1Z"/>
+        </svg>
+        仓序<span class="wordmark">跨境运营工作台</span>
+      </div>
+      <span id="source" class="source"></span>
+      <nav aria-label="库存数据">
+        <button data-action="restore" class="quiet wide-nav"><svg><use href="#i-reset"/></svg>恢复示例数据</button>
+        <button data-action="template" class="quiet wide-nav"><svg><use href="#i-download"/></svg>CSV 模板</button>
+        <button data-action="new" class="outline wide-nav"><svg><use href="#i-plus"/></svg>新建 SKU</button>
+        <button data-action="import" class="primary"><svg><use href="#i-upload"/></svg>导入 CSV</button>
+        <button id="more" aria-label="更多数据操作" class="small-nav icon"><svg><use href="#i-more"/></svg></button>
+      </nav>
+      <a class="portal" data-port="5400" target="_blank" rel="noopener noreferrer"
+        aria-label="返回跨境矩阵总门户（5400）" title="跨境矩阵总门户（5400）">← <span>跨境矩阵总</span>门户<span>（5400）</span></a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div id="memory" class="notice" role="alert" hidden>本地存储不可用，当前修改仅保留到页面关闭或刷新。请及时导出采购单和简报。</div>
+    <div class="overview">
+      <div class="title"><h1>销量与库存预警</h1>
+        <span class="meta"><svg><use href="#i-calendar"/></svg><time id="reference"></time><span id="currency"></span></span>
+      </div>
+      <div class="forecast">
+        <button id="explain" aria-label="了解日销预测口径">日销预测<svg><use href="#i-info"/></svg></button>
+        <div id="modes" class="segments" role="group" aria-label="预测口径"></div>
+      </div>
+    </div>
+
+    <section class="cards" aria-label="全部库存概览">
+      <article class="kpi stockout_risk">
+        <h2><i></i>断货紧急</h2>
+        <div class="value"><b id="urgent">—</b> SKU</div>
+        <p>潜在缺货损失 <strong id="loss"></strong></p>
+        <svg class="art" viewBox="0 0 116 92" aria-hidden="true">
+          <use href="#floor"/>
+          <path fill="var(--mid)" d="M28 34 56 20l28 14v29L56 77 28 63Z"/>
+          <path fill="var(--pale)" d="M28 34 56 48v29L28 63Z"/>
+          <path fill="white" d="M28 34 56 20l28 14-28 14Z"/>
+          <path fill="var(--mid)" d="M28 34 56 20l28 14-28-4Z"/>
+          <path fill="white" d="m28 34-11 9 28 14 11-9Zm28 14 11 9 28-14-11-9ZM28 34 17 25 45 11l11 9Zm28-14 11-9 28 14-11 9Z"/>
+          <path d="m34 58 8 4m-8-1 5 2.5M11 36l-4-1m91-9 5-2M91 15l3-5"/>
+          <circle fill="currentColor" cx="81" cy="60" r="13"/>
+          <path stroke="white" stroke-width="3" d="M81 53v8m0 5v.2"/>
+        </svg>
+      </article>
+      <article class="kpi reorder_soon">
+        <h2><i></i>近期补货</h2>
+        <div class="value"><b id="soon">—</b> SKU</div>
+        <p>建议采购预算 <strong id="budget"></strong></p>
+        <svg class="art" viewBox="0 0 116 92" aria-hidden="true">
+          <use href="#floor"/>
+          <path fill="var(--mid)" d="m12 27 29-15 43 22v30L55 79 12 57Z"/>
+          <path fill="white" d="M12 27 41 12l43 22-29 15Z"/>
+          <path fill="var(--pale)" d="M12 27 55 49v30L12 57Z"/>
+          <path fill="var(--mid)" d="M28 35 57 20l8 4-29 15v9l-8-4Z"/>
+          <path fill="white" d="M49 47 78 32l14 7 9 15v13L72 82 49 70Z"/>
+          <path fill="var(--mid)" d="M63 54 92 39l9 15v13L72 82V69Z"/>
+          <path fill="var(--pale)" d="m49 47 14 7 9 15v13L49 70Z"/>
+          <path fill="white" d="m68 55 22-11 6 10-22 11Zm-15-2 8 4 5 10-13-7Z"/>
+          <path d="m80 69 14-7m-14 10 14-7m-39 1 3 1.5M18 48l7 3.5m-7 0 4 2"/>
+          <g fill="white" stroke-width="2.2" transform="skewY(25)"><ellipse cx="26" cy="51" rx="6" ry="7"/><ellipse cx="60" cy="52" rx="6" ry="7"/></g>
+          <path d="M8 43 2 40m6 10-4-2m94-15 8-4m-5 10 4-2"/>
+        </svg>
+      </article>
+      <article class="kpi overstock">
+        <h2><i></i>滞销积压</h2>
+        <div class="value"><b id="slow">—</b> SKU</div>
+        <p>滞销占压资金 <strong id="excess"></strong></p>
+        <svg class="art" viewBox="0 0 116 92" aria-hidden="true">
+          <use href="#floor"/><use href="#parcel" x="37" y="24"/><use href="#parcel" x="16" y="35"/>
+          <use href="#parcel" x="58" y="35"/><use href="#parcel" x="37" y="46"/><use href="#parcel" x="37" y="1"/>
+          <path d="M85 13v16m-6-6 6 6 6-6M17 28l9-5m-4-3 6-3"/>
+        </svg>
+      </article>
+      <article class="kpi healthy">
+        <h2><i></i>总库存占压资金</h2>
+        <div class="value"><b id="capital">—</b></div>
+        <p>可售及在途 <strong id="units"></strong></p>
+        <svg class="art" viewBox="0 0 116 92" aria-hidden="true">
+          <use href="#floor"/>
+          <path fill="var(--mid)" d="M13 32 55 10l40 20v30L53 82 13 62Z"/>
+          <path fill="var(--pale)" d="m13 32 20-8 20 28v30L13 62Z"/>
+          <path fill="white" d="M33 24 75 2l24 30-46 24Z"/>
+          <path fill="var(--mid)" d="M9 34 33 24 75 2 51 12Z"/>
+          <path fill="white" d="M21 66V46l23 12v20Z"/>
+          <path d="m21 50 23 12m-23-8 23 12m-23-8 23 12M31 36l5 2.5M43 32l34-18M49 40l34-18M55 48l34-18"/>
+          <g fill="white">
+            <path d="M70 61h27v13a13.5 5.5 0 0 1-27 0Z"/>
+            <path fill="none" d="M70 65a13.5 5.5 0 0 0 27 0M70 70a13.5 5.5 0 0 0 27 0"/>
+            <ellipse fill="var(--pale)" cx="83.5" cy="61" rx="13.5" ry="5.5"/>
+          </g>
+        </svg>
+      </article>
+    </section>
+
+    <div class="workspace">
+      <section class="sheet list" aria-labelledby="list-title">
+        <div class="list-head">
+          <h2 id="list-title">商品库存 <span id="count"></span></h2>
+          <div class="actions">
+            <button id="select-needed" class="text-btn">全选需补货项</button>
+            <button id="report" class="outline" aria-label="导出预警简报 Markdown" title="导出全部商品的 Markdown 简报"><svg><use href="#i-file"/></svg><span>预警简报</span></button>
+            <button id="purchase" class="primary" aria-label="导出采购单 CSV"><svg><use href="#i-download"/></svg><span>采购单<span class="full"> CSV</span> (<span id="order-count">0</span>)</span></button>
+          </div>
+        </div>
+        <div class="view-tools">
+          <div id="views" class="segments" role="group" aria-label="库存视图">
+            <button data-view="list" aria-pressed="true" aria-controls="rows"><svg><use href="#i-list"/></svg>清单视图</button>
+            <button data-view="timeline" aria-pressed="false" aria-controls="rows"><svg><use href="#i-timeline"/></svg>60 天断货时间线</button>
+          </div>
+          <button id="print" class="outline" aria-label="打印采购单" aria-describedby="print-scope">
+            <svg><use href="#i-print"/></svg>打印采购单<span id="print-scope"></span>
+          </button>
+        </div>
+        <div class="filters">
+          <label class="search"><svg><use href="#i-search"/></svg>
+            <input type="search" id="search" placeholder="搜索商品、SKU 或仓库" aria-label="搜索商品、SKU 或仓库">
+          </label>
+          <button class="outline" id="filter-open"><svg><use href="#i-filter"/></svg>筛选<span id="filtered"></span></button>
+          <div id="choices-home">
+            <div id="choices">
+              <select id="market" aria-label="国家"></select>
+              <select id="channel" aria-label="渠道"></select>
+              <select id="warehouse" aria-label="仓库"></select>
+              <button class="quiet" id="reset" aria-label="重置所有筛选"><svg><use href="#i-reset"/></svg>重置</button>
+            </div>
+          </div>
+        </div>
+        <div class="tabs-line">
+          <div class="tabs" id="statuses" role="group" aria-label="库存状态"></div>
+          <div id="checks-home">
+            <div id="checks">
+              <label><input id="onlyReplenish" type="checkbox">仅看需补货</label>
+              <label><input id="onlySelected" type="checkbox">仅看已勾选</label>
+            </div>
+          </div>
+        </div>
+        <div class="grid columns" id="columns">
+          <input id="select-page" type="checkbox" aria-label="勾选或取消当前列表全部商品">
+          <button data-sort="sku">商品 / SKU</button>
+          <button data-sort="market">国家 · 渠道 / 仓库</button>
+          <button data-sort="dailySales">日均销量</button>
+          <button data-sort="sellableStock">可售 / 在途</button>
+          <button data-sort="dosSellable">可售天数</button>
+          <button class="deadline" data-sort="reorderDeadlineDays">最晚下单</button>
+          <button data-sort="suggestedOrderQty">建议补货</button>
+          <button data-sort="status">预警状态</button>
+        </div>
+        <div id="timeline-head" hidden>
+          <div class="time-key">
+            <b id="timeline-range"></b>
+            <span><i class="sellable"></i>现货续航</span>
+            <span><i class="arrival"></i>在途接续</span>
+            <span><i class="eta"></i>到仓 ETA</span>
+            <span><i class="outage"></i>预计断货</span>
+            <span><i class="cutoff"></i>最晚下单</span>
+          </div>
+          <div class="time-axis">
+            <span>商品 / 仓库</span>
+            <div class="ticks"><span>今天</span><span>+15 天</span><span>+30 天</span><span>+45 天</span><span>+60 天</span></div>
+            <span>补货建议</span>
+          </div>
+        </div>
+        <div id="rows"></div>
+        <div class="empty" id="empty" hidden>
+          <svg><use href="#i-inbox"/></svg>
+          <h3>没有符合条件的商品</h3>
+          <p>换个关键词，或清除筛选查看全部库存。</p>
+          <button class="outline" id="clear">重置筛选</button>
+        </div>
+        <div class="list-foot"><span id="result" role="status"></span><button id="top" class="quiet">返回顶部 ↑</button></div>
+      </section>
+
+      <aside id="sim-home" aria-label="库存模拟">
+        <section id="sim" class="sheet">
+          <div class="sim-head">
+            <h2 id="sim-title"><svg><use href="#i-sliders"/></svg>补货模拟器</h2>
+            <span id="draft-label"></span>
+            <button data-close class="icon" aria-label="关闭补货模拟器"><svg><use href="#i-close"/></svg></button>
+          </div>
+          <div class="sim-scroll">
+            <div id="product"></div>
+            <div id="projection" aria-live="polite"></div>
+            <div class="tool-links" role="group" aria-label="大促倍数参考">
+              <a data-port="17070" target="_blank" rel="noopener noreferrer">P070 季序营销日历 ↗</a>
+              <a data-port="5405" target="_blank" rel="noopener noreferrer">P075 活动复盘台 ↗</a>
+            </div>
+            <form id="parameters" autocomplete="off"></form>
+            <div id="diagnosis"></div>
+          </div>
+          <div class="sim-foot">
+            <label><input type="checkbox" id="add">加入本次采购单</label>
+            <button id="revert" class="quiet">还原</button>
+            <button type="submit" form="parameters" class="primary" id="save">保存参数</button>
+          </div>
+        </section>
+        <div id="no-sim" class="sheet empty" hidden><svg><use href="#i-box"/></svg><p>暂无匹配商品，重置筛选后可继续模拟。</p></div>
+      </aside>
+    </div>
+    <footer>仓序 · 跨境商品销量与库存预警台 <span>数据保存在当前浏览器</span></footer>
+  </main>
+
+  <dialog id="drawer" aria-labelledby="sim-title"></dialog>
+  <dialog id="filter-dialog" aria-labelledby="filter-title">
+    <div class="dialog-head"><h2 id="filter-title">筛选与排序</h2><button data-close class="icon" aria-label="关闭筛选"><svg><use href="#i-close"/></svg></button></div>
+    <div id="filter-body" class="dialog-body">
+      <select id="sort" aria-label="排序方式">
+        <option value="status:asc">预警优先</option>
+        <option value="dosSellable:asc">可售天数从少到多</option>
+        <option value="dailySales:desc">日均销量从高到低</option>
+        <option value="suggestedOrderQty:desc">建议补货从多到少</option>
+        <option value="reorderDeadlineDays:asc">最晚下单日从早到晚</option>
+      </select>
+    </div>
+    <div class="dialog-foot"><button id="show-results" data-close class="primary"></button></div>
+  </dialog>
+  <dialog id="menu" aria-labelledby="menu-title">
+    <div class="dialog-head"><h2 id="menu-title">数据管理</h2><button data-close class="icon" aria-label="关闭数据管理"><svg><use href="#i-close"/></svg></button></div>
+    <div class="dialog-body">
+      <button data-action="new"><svg><use href="#i-plus"/></svg>新建 SKU</button>
+      <button data-action="template"><svg><use href="#i-download"/></svg>下载 CSV 模板</button>
+      <button data-action="restore"><svg><use href="#i-reset"/></svg>恢复示例数据</button>
+    </div>
+  </dialog>
+  <dialog id="info" aria-labelledby="info-title">
+    <div class="dialog-head"><h2 id="info-title">日销预测口径</h2><button data-close class="icon" aria-label="关闭口径说明"><svg><use href="#i-close"/></svg></button></div>
+    <div class="dialog-body" id="formulas"></div>
+  </dialog>
+  <dialog id="import" aria-labelledby="import-title">
+    <div class="dialog-head"><h2 id="import-title">导入本地 CSV</h2><button data-close class="icon" aria-label="关闭导入"><svg><use href="#i-close"/></svg></button></div>
+    <div class="dialog-body">
+      <input id="csv" hidden type="file" accept=".csv,.tsv,text/csv,text/tab-separated-values">
+      <button id="drop"><svg><use href="#i-upload"/></svg><b>拖入文件或点击选择</b>UTF-8 编码，CSV 或 TSV</button>
+      <div id="import-status" role="status"></div>
+      <button data-action="template" class="text-btn"><svg><use href="#i-download"/></svg>下载标准 CSV 模板</button>
+      <label class="field">导入方式
+        <select id="method">
+          <option value="replace">替换现有库存并清空采购勾选</option>
+          <option value="append">追加到现有库存，保留采购勾选</option>
+        </select>
+      </label>
+      <p>金额按 USD 计算。请使用相同币种，导入前删除模板中的示例行。文件仅在本机解析。</p>
+    </div>
+    <div class="dialog-foot"><button data-close class="outline">取消</button><button id="load" class="primary">确认导入</button></div>
+  </dialog>
+  <dialog id="new" aria-labelledby="new-title">
+    <div class="dialog-head"><h2 id="new-title">新建 SKU</h2><button data-close class="icon" aria-label="关闭新建"><svg><use href="#i-close"/></svg></button></div>
+    <form class="dialog-body" id="create">
+      <label class="field">仓库预设<select id="preset"><option value="">自定义仓库</option></select></label>
+      <div id="fields"></div>
+      <p id="create-error" role="alert"></p>
+    </form>
+    <div class="dialog-foot"><button data-close class="outline">取消</button><button class="primary" form="create" type="submit">添加 SKU</button></div>
+  </dialog>
+  <dialog id="restore" aria-labelledby="restore-title">
+    <div class="dialog-head"><h2 id="restore-title">恢复示例数据？</h2><button data-close class="icon" aria-label="关闭恢复确认"><svg><use href="#i-close"/></svg></button></div>
+    <div class="dialog-body">当前库存及保存的模拟参数将替换为初始示例，采购单和筛选条件将清空。</div>
+    <div class="dialog-foot"><button data-close class="outline" autofocus>取消</button><button id="confirm-restore" class="primary">确认恢复</button></div>
+  </dialog>
+  <div id="toast" role="status" hidden></div>
+  <section id="print-sheet" aria-label="采购补货单"></section>
+  <noscript>请启用 JavaScript 以查看工作台。</noscript>
+</body>
+</html>

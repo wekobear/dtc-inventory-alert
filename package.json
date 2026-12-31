@@ -1,0 +1,10 @@
+{
+  "name": "p076-inventory",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "serve": "node scripts/serve.mjs",
+    "test": "node --test tests/engine.test.mjs"
+  }
+}

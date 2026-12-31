@@ -1,0 +1,21 @@
+id,sku,name,category,market,channel,warehouse,shippingMode,currency,unitCost,unitPrice,sellableStock,inboundStock,inboundEtaDays,reservedStock,sales7d,sales30d,sales90d,leadTimeDays,safetyDays,targetCoverDays,overstockDays,promoMultiplier,moq,storageFeeMonthly,note,isSample
+fba-us-west-STD-AL-02,STD-AL-02,折叠铝合金手机支架,数码配件,US,Amazon FBA,FBA US 美西,海运,USD,5.8,18.99,0,240,18,12,98,362,816,35,10,35,120,1,60,0.11,美西现货售罄，先向美东仓确认可调拨数量。,true
+fba-ca-SOX-CT-05,SOX-CT-05,精梳棉中筒袜 5 双装,服饰配件,CA,Amazon FBA,FBA CA 加拿大,海运,USD,4.3,14.99,144,0,0,15,21,90,270,42,12,30,120,1,50,0.13,尺码组合销量稳定，本周向供应商锁定排产。,true
+fba-de-BTL-750-BL,BTL-750-BL,双层保温杯 750 mL · 海蓝,户外用品,DE,Amazon FBA,FBA DE 德国,海运,USD,12.6,34.99,680,0,0,2,7,39,185,62,14,35,120,1,40,0.46,大容量款动销放缓，核对库龄，优先处理早期批次。,true
+overseas-uk-CLP-02-AM,CLP-02-AM,琥珀色发夹 2 件装,服饰配件,UK,eBay,海外仓 UK 英国,海运,USD,2.65,11.99,320,120,22,25,28,120,360,45,10,30,120,1,60,0.08,下一批已预约入仓，按周跟踪套装销量。,true
+full-mx-BTL-750-BL,BTL-750-BL,双层保温杯 750 mL · 海蓝,户外用品,MX,Mercado Libre,Mercado Libre Full MX,海运,USD,12.6,34.99,96,60,30,6,35,140,390,40,12,30,120,1,30,0.46,船期晚于预计售罄日，核查本地批发商可供量。,true
+fba-us-west-CLP-02-AM,CLP-02-AM,琥珀色发夹 2 件装,服饰配件,US,Amazon FBA,FBA US 美西,海运,USD,2.65,11.99,290,0,0,0,0,52,241,35,10,35,120,1,60,0.08,近一周没有成交，核对商品链接后再做组合促销。,true
+fba-ca-BAG-TR-06,BAG-TR-06,旅行收纳袋 6 件套,旅行收纳,CA,Amazon FBA,FBA CA 加拿大,海运,USD,7.35,24.99,305,0,0,10,59,157,379,42,12,30,120,1,40,0.23,出行季订单增长，先确认下一批面料交期。,true
+fba-de-SOX-CT-05,SOX-CT-05,精梳棉中筒袜 5 双装,服饰配件,DE,Amazon FBA,FBA DE 德国,海运,USD,4.3,14.99,122,0,0,8,12,54,168,62,14,35,120,1,50,0.13,德国仓海运周期长，安排与同批服饰拼箱。,true
+overseas-uk-CBL-C-2M,CBL-C-2M,编织充电线 2 m · 双条装,数码配件,UK,eBay,海外仓 UK 英国,海运,USD,3.45,12.99,350,0,0,40,49,210,630,45,10,30,120,1,100,0.07,双条装复购稳定，按整箱数量安排采购。,true
+full-mx-LMP-OAK-01,LMP-OAK-01,榉木底座感应夜灯,家居照明,MX,Mercado Libre,Mercado Libre Full MX,海运,USD,16.8,42.99,425,0,0,0,5,24,132,40,12,30,120,1,20,0.39,木质款占用货架空间，核算移仓费和折价成本。,true
+fba-us-east-LMP-OAK-01,LMP-OAK-01,榉木底座感应夜灯,家居照明,US,Amazon FBA,FBA US 美东,海运,USD,16.8,42.99,150,90,33,20,42,180,510,48,12,35,120,1,30,0.39,到港后仍需预约入仓，向承运商确认最早可约日。,true
+fba-us-east-STD-AL-02,STD-AL-02,折叠铝合金手机支架,数码配件,US,Amazon FBA,FBA US 美东,海运,USD,5.8,18.99,420,0,0,30,35,154,478,48,12,35,120,1,60,0.11,美西仓同款缺货，调拨前预留本仓安全库存。,true
+overseas-us-CBL-C-2M,CBL-C-2M,编织充电线 2 m · 双条装,数码配件,US,独立站,海外仓 US 3PL,海运,USD,3.45,12.99,123,720,19,50,63,260,740,32,9,30,120,1,60,0.07,在途总量充足，优先催运本批，避免重复采购。,true
+overseas-us-BTL-750-BL,BTL-750-BL,双层保温杯 750 mL · 海蓝,户外用品,US,独立站,海外仓 US 3PL,海运,USD,12.6,34.99,130,60,20,12,14,64,190,32,9,30,120,1,30,0.46,在途可衔接现货，跟踪收货预约即可。,true
+tiktok-us-CLP-02-AM,CLP-02-AM,琥珀色发夹 2 件装,服饰配件,US,TikTok Shop,TikTok US 3PL,空运,USD,2.65,11.99,414,0,0,60,168,486,1080,14,7,21,120,1.2,60,0.08,短视频带动销量，按直播排期上调备货量。,true
+tiktok-us-STD-AL-02,STD-AL-02,折叠铝合金手机支架,数码配件,US,TikTok Shop,TikTok US 3PL,空运,USD,5.8,18.99,565,0,0,80,70,280,800,14,7,21,120,1.25,50,0.11,直播专场已排期，复核活动后的库存余量。,true
+fba-us-west-SOX-CT-05,SOX-CT-05,精梳棉中筒袜 5 双装,服饰配件,US,Amazon FBA,FBA US 美西,海运,USD,4.3,14.99,225,0,0,0,3,18,95,35,10,35,120,1,50,0.13,冬季薄袜销量回落，尝试与其他款式搭售。,true
+fba-ca-BRH-CK-03,BRH-CK-03,长柄清洁刷 3 件套,家居清洁,CA,Amazon FBA,FBA CA 加拿大,海运,USD,3.2,13.99,84,0,0,10,28,110,300,42,12,30,120,1,50,0.17,当前没有在途订单，评估小批量空运补缺。,true
+fba-de-LMP-OAK-01,LMP-OAK-01,榉木底座感应夜灯,家居照明,DE,Amazon FBA,FBA DE 德国,海运,USD,16.8,42.99,134,0,0,6,9,42,132,62,14,35,120,1,20,0.39,近期需求略有回落，下批采购前复核周销量。,true
+full-mx-CBL-C-2M,CBL-C-2M,编织充电线 2 m · 双条装,数码配件,MX,Mercado Libre,Mercado Libre Full MX,海运,USD,3.45,12.99,348,150,24,35,35,150,430,40,12,30,120,1,50,0.07,在途补齐常规消耗，继续核对月底到仓计划。,true
